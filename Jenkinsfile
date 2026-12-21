@@ -1,6 +1,8 @@
 
 
 
+
+               
 pipeline {
     agent any
 
@@ -23,14 +25,15 @@ pipeline {
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat 'docker build -t localhost:5000/abh-app:latest .'
+                bat '"C:\\Users\\Shrushti Patil\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
+                bat '"C:\\Users\\Shrushti Patil\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t localhost:5000/abh-app:latest .'
                 echo 'Docker image built successfully'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat 'docker push localhost:5000/abh-app:latest'
+                bat '"C:\\Users\\Shrushti Patil\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5000/abh-app:latest'
                 echo 'Docker image pushed successfully'
             }
         }
