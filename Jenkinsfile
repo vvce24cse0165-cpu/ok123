@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -35,14 +36,21 @@ pipeline {
         stage('4. Push Image to Registry') {
             steps {
                 bat '"%DOCKER%" push %IMAGE%'
-                echo 'Image pushed to local registry successfully'
+                echo 'Image pushed successfully'
+            }
+        }
+
+        stage('5. Verify Docker Image') {
+            steps {
+                bat '"%DOCKER%" pull %IMAGE%'
+                echo 'Docker image verified successfully'
             }
         }
     }
 
     post {
         success {
-            echo 'Congratulations! Pipeline completed successfully!'
+            echo 'Congratulations! All pipeline stages completed successfully!'
         }
 
         failure {
