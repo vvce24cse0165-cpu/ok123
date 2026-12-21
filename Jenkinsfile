@@ -1,4 +1,6 @@
 
+
+
 pipeline {
     agent any
 
@@ -7,14 +9,14 @@ pipeline {
         stage('1. Checkout Code') {
             steps {
                 checkout scm
-                echo 'GitHub code downloaded successfully'
+                echo 'GitHub checkout successful'
             }
         }
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'python --version'
-                bat 'python app.py'
+                bat '"C:\\Users\\Shrushti Patil\\AppData\\Local\\Python\\bin\\python.exe" --version'
+                bat '"C:\\Users\\Shrushti Patil\\AppData\\Local\\Python\\bin\\python.exe" app.py'
                 echo 'Python application executed successfully'
             }
         }
@@ -40,7 +42,7 @@ pipeline {
         }
 
         failure {
-            echo 'Pipeline failed. Check the console output.'
+            echo 'Pipeline failed! Check Console Output.'
         }
     }
 }
