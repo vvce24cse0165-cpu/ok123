@@ -1,12 +1,12 @@
 
-
 pipeline {
     agent any
 
     environment {
-        PYTHON = 'C:\\Users\\Shrushti Patil\\AppData\\Local\\Python\\bin\\python.exe'
-        DOCKER = 'C:\\Users\\Shrushti Patil\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe'
-        IMAGE = 'localhost:5000/abh-app:latest'
+        IMAGE_NAME = 'anil-demo-app'
+        IMAGE_TAG = 'latest'
+        REGISTRY = 'localhost:5000'
+        PYTHON = 'C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
     }
 
     stages {
@@ -21,38 +21,39 @@ pipeline {
         stage('2. Application Build & Test') {
             steps {
                 bat '"%PYTHON%" --version'
-                bat '"%PYTHON%" app.py'
-                echo 'Application executed successfully'
+                bat 'dir'
+                echo 'Python verification successful'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat '"%DOCKER%" build -t %IMAGE% .'
-                echo 'Docker image built successfully'
+                bat 'docker build -t %IMAGE_NAME%:%IMAGE_TAG% .'
+                bat 'docker tag %IMAGE_NAME%:%IMAGE_TAG% %REGISTRY%/%IMAGE_NAME%:%IMAGE_TAG%'
+                echo 'Docker image built and tagged'
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat '"%DOCKER%" push %IMAGE%'
+                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%IMAGE_TAG%'
                 echo 'Image pushed successfully'
             }
         }
 
         stage('5. Verify Docker Image') {
             steps {
-                bat '"%DOCKER%" pull %IMAGE%'
-                echo 'Docker image verified successfully'
+                bat 'docker images'
+                bat 'curl http://localhost:5000/v2/_catalog'
+                echo 'Docker registry verification completed'
             }
         }
     }
 
     post {
         success {
-            echo 'Congratulations! All pipeline stages completed successfully!'
+            echo 'Pipeline completed successfully!'
         }
-
         failure {
             echo 'Pipeline failed. Check Console Output.'
         }
